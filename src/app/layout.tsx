@@ -8,19 +8,19 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "fourandsun — We create loving sunshine",
-  description: "즐거운 연결과 오래 남는 감각을 만드는 크리에이티브 크루",
+  title: "fourandsun — Make what moves you",
+  description: "좋아하는 마음을 쓸모 있는 장면으로 만드는 크리에이티브 크루",
   icons: { icon: "/fourandsun-favicon.png" },
   openGraph: {
-    title: "fourandsun — We create loving sunshine",
-    description: "즐거운 연결과 오래 남는 감각을 만드는 크리에이티브 크루",
+    title: "fourandsun — Make what moves you",
+    description: "좋아하는 마음을 쓸모 있는 장면으로 만드는 크리에이티브 크루",
     siteName: "fourandsun",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "fourandsun — We create loving sunshine",
-    description: "즐거운 연결과 오래 남는 감각을 만드는 크리에이티브 크루",
+    title: "fourandsun — Make what moves you",
+    description: "좋아하는 마음을 쓸모 있는 장면으로 만드는 크리에이티브 크루",
   },
 };
 
