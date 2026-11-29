@@ -44,6 +44,7 @@ export default function Hero() {
   const scrollUnlockTimer = useRef<number | null>(null);
   const scrollReleaseReady = useRef(false);
   const nextSceneY = useRef(0);
+  const scrollBehaviorBeforeLock = useRef<string | null>(null);
 
   const setBurstActive = (active: boolean) => {
     if (active) {
@@ -62,6 +63,10 @@ export default function Hero() {
     scrollReleaseReady.current = false;
     scrollLockCleanup.current?.();
     scrollLockCleanup.current = null;
+    if (scrollBehaviorBeforeLock.current !== null) {
+      document.documentElement.style.scrollBehavior = scrollBehaviorBeforeLock.current;
+      scrollBehaviorBeforeLock.current = null;
+    }
   };
 
   const scheduleScrollUnlock = () => {
@@ -78,6 +83,8 @@ export default function Hero() {
 
     nextSceneY.current = sectionRef.current.offsetTop + sectionRef.current.offsetHeight;
     scrollReleaseReady.current = false;
+    scrollBehaviorBeforeLock.current = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = "auto";
     const preventScroll = (event: Event) => {
       event.preventDefault();
       scheduleScrollUnlock();
@@ -103,6 +110,10 @@ export default function Hero() {
     delete document.documentElement.dataset.heroBurstActive;
     scrollLockCleanup.current?.();
     scrollLockCleanup.current = null;
+    if (scrollBehaviorBeforeLock.current !== null) {
+      document.documentElement.style.scrollBehavior = scrollBehaviorBeforeLock.current;
+      scrollBehaviorBeforeLock.current = null;
+    }
   }, []);
 
   const exitBurst = () => {
