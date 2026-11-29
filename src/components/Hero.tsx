@@ -40,6 +40,8 @@ export default function Hero() {
   const burstAnimation = useRef<{ stop: () => void } | null>(null);
   const visibilityAnimation = useRef<{ stop: () => void } | null>(null);
   const scrollLockCleanup = useRef<(() => void) | null>(null);
+  const scrollUnlockTimer = useRef<number | null>(null);
+  const scrollReleaseReady = useRef(false);
 
   const setBurstActive = (active: boolean) => {
     if (active) {
@@ -51,30 +53,57 @@ export default function Hero() {
   };
 
   const unlockScroll = () => {
+    if (scrollUnlockTimer.current !== null) {
+      window.clearTimeout(scrollUnlockTimer.current);
+      scrollUnlockTimer.current = null;
+    }
+    scrollReleaseReady.current = false;
     scrollLockCleanup.current?.();
     scrollLockCleanup.current = null;
+  };
+
+  const scheduleScrollUnlock = () => {
+    if (!scrollReleaseReady.current) return;
+
+    if (scrollUnlockTimer.current !== null) {
+      window.clearTimeout(scrollUnlockTimer.current);
+    }
+    scrollUnlockTimer.current = window.setTimeout(unlockScroll, 420);
   };
 
   const lockAtNextScene = () => {
     if (scrollLockCleanup.current || !sectionRef.current) return;
 
-    const preventScroll = (event: Event) => event.preventDefault();
+    const nextSceneY = sectionRef.current.offsetTop + sectionRef.current.offsetHeight;
+    scrollReleaseReady.current = false;
+
+    const holdAtNextScene = () => {
+      if (Math.abs(window.scrollY - nextSceneY) > 1) {
+        window.scrollTo({ top: nextSceneY, left: 0, behavior: "auto" });
+      }
+    };
+    const preventScroll = (event: Event) => {
+      event.preventDefault();
+      scheduleScrollUnlock();
+    };
     const preventScrollKeys = (event: KeyboardEvent) => {
       if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
         event.preventDefault();
+        scheduleScrollUnlock();
       }
     };
 
-    window.addEventListener("wheel", preventScroll, { passive: false });
-    window.addEventListener("touchmove", preventScroll, { passive: false });
+    window.addEventListener("wheel", preventScroll, { passive: false, capture: true });
+    window.addEventListener("touchmove", preventScroll, { passive: false, capture: true });
     window.addEventListener("keydown", preventScrollKeys, true);
+    window.addEventListener("scroll", holdAtNextScene, { passive: true });
     scrollLockCleanup.current = () => {
-      window.removeEventListener("wheel", preventScroll);
-      window.removeEventListener("touchmove", preventScroll);
+      window.removeEventListener("wheel", preventScroll, true);
+      window.removeEventListener("touchmove", preventScroll, true);
       window.removeEventListener("keydown", preventScrollKeys, true);
+      window.removeEventListener("scroll", holdAtNextScene);
     };
 
-    const nextSceneY = sectionRef.current.offsetTop + sectionRef.current.offsetHeight;
     window.scrollTo({ top: nextSceneY, left: 0, behavior: "auto" });
   };
 
@@ -93,7 +122,8 @@ export default function Hero() {
     visibilityAnimation.current = exitAnimation;
     void exitAnimation.then(() => {
       burstExiting.current = false;
-      unlockScroll();
+      scrollReleaseReady.current = true;
+      scheduleScrollUnlock();
     });
   };
 
