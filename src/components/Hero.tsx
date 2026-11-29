@@ -21,15 +21,16 @@ export default function Hero() {
   const marqueeOpacity = useTransform(scrollYProgress, [0, 0.66, 0.81], [1, 1, 0]);
   const marqueeY = useTransform(scrollYProgress, [0, 0.66, 0.81], [0, 0, 58]);
   const marqueeScaleY = useTransform(scrollYProgress, [0, 0.7, 0.81], [1, 1, 0.08]);
-  const marqueeFilter = useTransform(scrollYProgress, [0, 0.72, 0.81], ["blur(0px)", "blur(0px)", "blur(9px)"]);
   const burstProgress = useMotionValue(0);
   const burstVisibility = useMotionValue(0);
-  const burstStartRadius = useMotionValue(0);
   const burstX = useMotionValue(0);
   const burstY = useMotionValue(0);
-  const burstClipPath = useTransform(() => `circle(calc(${burstStartRadius.get()}px + ${burstProgress.get() * 150}vmax) at ${burstX.get()}px ${burstY.get()}px)`);
-  const portalCopyOpacity = useTransform(burstProgress, [0, 0.54, 0.78, 1], [0, 0, 1, 1]);
-  const portalCopyY = useTransform(burstProgress, [0, 0.54, 1], [38, 38, 0]);
+  const burstDiameter = useMotionValue(0);
+  const burstCoverScale = useMotionValue(1);
+  const burstSurfaceScale = useTransform(() => 1 + burstProgress.get() * (burstCoverScale.get() - 1));
+  const burstBackdropOpacity = useTransform(burstProgress, [0, 0.72, 0.9, 1], [0, 0, 1, 1]);
+  const portalCopyOpacity = useTransform(burstProgress, [0, 0.42, 0.68, 1], [0, 0, 1, 1]);
+  const portalCopyY = useTransform(burstProgress, [0, 0.42, 1], [30, 30, 0]);
   const visibleOrbOpacity = useTransform(() => orbOpacity.get() * (1 - burstVisibility.get()));
   const orbElementRef = useRef<HTMLDivElement>(null);
   const burstRunning = useRef(false);
@@ -42,6 +43,7 @@ export default function Hero() {
   const scrollLockCleanup = useRef<(() => void) | null>(null);
   const scrollUnlockTimer = useRef<number | null>(null);
   const scrollReleaseReady = useRef(false);
+  const nextSceneY = useRef(0);
 
   const setBurstActive = (active: boolean) => {
     if (active) {
@@ -68,20 +70,14 @@ export default function Hero() {
     if (scrollUnlockTimer.current !== null) {
       window.clearTimeout(scrollUnlockTimer.current);
     }
-    scrollUnlockTimer.current = window.setTimeout(unlockScroll, 420);
+    scrollUnlockTimer.current = window.setTimeout(unlockScroll, 180);
   };
 
   const lockAtNextScene = () => {
     if (scrollLockCleanup.current || !sectionRef.current) return;
 
-    const nextSceneY = sectionRef.current.offsetTop + sectionRef.current.offsetHeight;
+    nextSceneY.current = sectionRef.current.offsetTop + sectionRef.current.offsetHeight;
     scrollReleaseReady.current = false;
-
-    const holdAtNextScene = () => {
-      if (Math.abs(window.scrollY - nextSceneY) > 1) {
-        window.scrollTo({ top: nextSceneY, left: 0, behavior: "auto" });
-      }
-    };
     const preventScroll = (event: Event) => {
       event.preventDefault();
       scheduleScrollUnlock();
@@ -96,15 +92,11 @@ export default function Hero() {
     window.addEventListener("wheel", preventScroll, { passive: false, capture: true });
     window.addEventListener("touchmove", preventScroll, { passive: false, capture: true });
     window.addEventListener("keydown", preventScrollKeys, true);
-    window.addEventListener("scroll", holdAtNextScene, { passive: true });
     scrollLockCleanup.current = () => {
       window.removeEventListener("wheel", preventScroll, true);
       window.removeEventListener("touchmove", preventScroll, true);
       window.removeEventListener("keydown", preventScrollKeys, true);
-      window.removeEventListener("scroll", holdAtNextScene);
     };
-
-    window.scrollTo({ top: nextSceneY, left: 0, behavior: "auto" });
   };
 
   useEffect(() => () => {
@@ -116,9 +108,10 @@ export default function Hero() {
   const exitBurst = () => {
     if (burstExiting.current || burstVisibility.get() === 0) return;
     burstExiting.current = true;
+    window.scrollTo({ top: nextSceneY.current, left: 0, behavior: "auto" });
     setBurstActive(false);
     visibilityAnimation.current?.stop();
-    const exitAnimation = animate(burstVisibility, 0, { duration: 0.16, ease: [0.4, 0, 0.2, 1] });
+    const exitAnimation = animate(burstVisibility, 0, { duration: 0.12, ease: [0.4, 0, 0.2, 1] });
     visibilityAnimation.current = exitAnimation;
     void exitAnimation.then(() => {
       burstExiting.current = false;
@@ -153,16 +146,22 @@ export default function Hero() {
       burstGeneration.current = generation;
       burstRunning.current = true;
       burstExitRequested.current = latest >= 0.97;
-      burstX.set(rect.left + rect.width / 2);
-      burstY.set(rect.top + rect.height / 2);
-      burstStartRadius.set(rect.width / 2);
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const farthestX = Math.max(centerX, window.innerWidth - centerX);
+      const farthestY = Math.max(centerY, window.innerHeight - centerY);
+      const coverDiameter = Math.hypot(farthestX, farthestY) * 2.06;
+      burstX.set(centerX);
+      burstY.set(centerY);
+      burstDiameter.set(rect.width);
+      burstCoverScale.set(coverDiameter / rect.width);
       burstProgress.set(0);
       setBurstActive(true);
       lockAtNextScene();
       visibilityAnimation.current?.stop();
       burstVisibility.set(1);
 
-      const progressAnimation = animate(burstProgress, 1, { duration: 0.82, ease: [0.65, 0, 0.35, 1] });
+      const progressAnimation = animate(burstProgress, 1, { duration: 0.72, ease: [0.65, 0, 0.35, 1] });
       burstAnimation.current = progressAnimation;
       void progressAnimation.then(() => {
         if (burstGeneration.current !== generation) return;
@@ -214,7 +213,7 @@ export default function Hero() {
         <motion.div
           className={styles.heroMarqueeViewport}
           aria-hidden="true"
-          style={{ opacity: marqueeOpacity, y: marqueeY, scaleY: marqueeScaleY, filter: marqueeFilter }}
+          style={{ opacity: marqueeOpacity, y: marqueeY, scaleY: marqueeScaleY }}
         >
           <div className={styles.heroMarquee}>
             <div>LOVE · SUNLIGHT · PLAY · MEMORY · LOVE · SUNLIGHT · PLAY · MEMORY · LOVE · SUNLIGHT · PLAY · MEMORY ·&nbsp;</div>
@@ -222,7 +221,12 @@ export default function Hero() {
           </div>
         </motion.div>
       </div>
-      <motion.div aria-hidden="true" className={styles.heroBurstLayer} style={{ clipPath: burstClipPath, opacity: burstVisibility }}>
+      <motion.div aria-hidden="true" className={styles.heroBurstLayer} style={{ opacity: burstVisibility }}>
+        <motion.div
+          className={styles.heroBurstSurface}
+          style={{ left: burstX, top: burstY, width: burstDiameter, height: burstDiameter, scale: burstSurfaceScale }}
+        />
+        <motion.div className={styles.heroBurstBackdrop} style={{ opacity: burstBackdropOpacity }} />
         <motion.div className={styles.heroPortalCopy} style={{ opacity: portalCopyOpacity, y: portalCopyY }}>
           <span>FEELING</span>
           <strong>TAKES FORM.</strong>

@@ -46,11 +46,14 @@
 .hero { position: relative; height: 210svh; background: #0b0b0d; color: #fff; }
 .heroScene { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(circle at 76% 52%, #292417 0, #111112 38%, #080809 78%); }
 .filmGrain { position: absolute; inset: -50%; opacity: 0.16; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E"); animation: grain 0.25s steps(2) infinite; }
+:global(html[data-hero-burst-active="true"]) .filmGrain { opacity: 0; animation-play-state: paused; }
 .heroGrid { position: absolute; inset: 0; opacity: 0.12; background-image: linear-gradient(rgb(255 255 255 / 28%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 28%) 1px, transparent 1px); background-size: 8vw 8vw; mask-image: radial-gradient(circle, black, transparent 78%); }
 .heroOrbAnchor { position: absolute; z-index: 1; left: 80%; top: 44%; width: clamp(230px, 28vw, 460px); aspect-ratio: 1 / 1; translate: -50% -50%; transform-origin: center; }
 .heroOrb { width: 100%; height: 100%; border: 1px solid rgb(255 245 181 / 28%); border-radius: 50%; background: linear-gradient(145deg, #ffe66b 0%, #ffb13b 32%, #ff7846 62%, #ef3d68 100%); box-shadow: 0 0 85px rgb(255 190 51 / 42%), inset -24px -30px 60px rgb(172 26 91 / 24%); transform-origin: center; }
-.heroBurstLayer { position: fixed; z-index: 12; inset: 0; overflow: hidden; background: radial-gradient(circle at 78% 20%, rgb(255 193 92 / 50%) 0, rgb(248 208 155 / 28%) 22vmax, transparent 48vmax), #f5f1e8; pointer-events: none; will-change: clip-path; }
-.heroPortalCopy { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 22svh max(24px, calc((100vw - 1180px) / 2)) 0; color: #e45640; font-size: clamp(4rem, 9.7vw, 9.8rem); font-weight: 820; line-height: 0.77; letter-spacing: -0.085em; }
+.heroBurstLayer { position: fixed; z-index: 12; inset: 0; overflow: hidden; pointer-events: none; contain: strict; }
+.heroBurstSurface { position: absolute; z-index: 1; border-radius: 50%; background: #f5f1e8; translate: -50% -50%; transform-origin: center; backface-visibility: hidden; will-change: transform; }
+.heroBurstBackdrop { position: absolute; z-index: 2; inset: 0; background: radial-gradient(circle at 78% 20%, rgb(255 193 92 / 50%) 0, rgb(248 208 155 / 28%) 22vmax, transparent 48vmax), #f5f1e8; will-change: opacity; }
+.heroPortalCopy { position: absolute; z-index: 3; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 22svh max(24px, calc((100vw - 1180px) / 2)) 0; color: #e45640; font-size: clamp(4rem, 9.7vw, 9.8rem); font-weight: 820; line-height: 0.77; letter-spacing: -0.085em; }
 .heroPortalCopy strong { align-self: flex-end; color: transparent; font-weight: inherit; font-style: italic; -webkit-text-stroke: 2px #e45640; }
 .heroPortalCopy small { align-self: flex-end; margin-top: 24px; color: #a94738; font-size: 0.7rem; font-weight: 720; line-height: 1.55; letter-spacing: 0.16em; text-align: right; }
 .heroTitleWrap { position: relative; z-index: 2; display: flex; width: min(calc(100% - 48px), 1320px); height: 100%; margin: auto; flex-direction: column; justify-content: center; padding-top: 5vh; transform-origin: center; }
@@ -61,7 +64,7 @@
 .heroBottom { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 48px; padding: 0 10px; }
 .heroBottom p { font-size: clamp(1rem, 1.7vw, 1.35rem); font-weight: 500; line-height: 1.45; letter-spacing: -0.03em; }
 .heroBottom span { font-size: 0.62rem; line-height: 1.5; letter-spacing: 0.16em; text-align: right; color: rgb(255 255 255 / 56%); }
-.heroMarqueeViewport { position: absolute; z-index: 4; right: 0; bottom: -1px; left: 0; overflow: hidden; border: 0; background: #ffd43b; transform-origin: center bottom; will-change: transform, opacity, filter; }
+.heroMarqueeViewport { position: absolute; z-index: 4; right: 0; bottom: -1px; left: 0; overflow: hidden; border: 0; background: #ffd43b; transform-origin: center bottom; will-change: transform, opacity; }
 .heroMarquee { display: flex; width: max-content; padding: 13px 0; color: #111; font-size: 0.72rem; font-weight: 780; letter-spacing: 0.14em; animation: marquee 22s linear infinite; }
 .heroMarquee > div,
 .creditsMarquee > span { min-width: 100vw; }
