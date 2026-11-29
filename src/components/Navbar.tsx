@@ -1,61 +1,29 @@
 "use client";
 
-import { motion } from "motion/react";
 import Image from "next/image";
+import { motion } from "motion/react";
 import { useActiveSection } from "@/context/ActiveSectionContext";
+import brandSymbol from "../../assets/fourandsun-symbol.png";
+import styles from "./Site.module.css";
 
-const navLinks = [
-  { label: "WHAT WE LOVE", id: "about" },
-  { label: "Works", id: "works" },
-  { label: "Crew", id: "crew" },
-  { label: "Contact", id: "contact" },
-];
+const navLinks = [{ label: "MOOD", id: "about" }, { label: "WORKS", id: "works" }, { label: "CONTACT", id: "contact" }];
 
 export default function Navbar() {
   const { activeId, scrollTo } = useActiveSection();
-
   return (
-    <motion.header
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/70"
-      style={{ backgroundColor: "#FFFFFF" }}
-    >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <button onClick={() => scrollTo("hero")} className="flex items-center">
-          <Image
-            src="/fourandsun-horizontal-logo.png"
-            alt="fourandsun"
-            height={36}
-            width={160}
-            style={{ height: 36, width: "auto" }}
-            priority
-          />
-        </button>
-
-        <nav className="flex items-center gap-8">
-          {navLinks.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => scrollTo(link.id)}
-              className={`relative text-sm font-medium transition-colors duration-300 ${
-                activeId === link.id
-                  ? "text-amber-500"
-                  : "text-slate-700 hover:text-amber-500"
-              }`}
-            >
-              {link.label}
-              {activeId === link.id && (
-                <motion.span
-                  layoutId="nav-dot"
-                  className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-amber-400"
-                />
-              )}
-            </button>
-          ))}
-        </nav>
-      </div>
+    <motion.header initial={{ opacity: 0, y: -18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className={styles.navbar}>
+      <button type="button" onClick={() => scrollTo("hero")} className={styles.wordmark}>
+        <Image src={brandSymbol} alt="" className={styles.navLogoMark} priority />
+        <span>fourandsun</span>
+      </button>
+      <nav aria-label="주요 메뉴" className={styles.navLinks}>
+        {navLinks.map((link) => (
+          <button key={link.id} type="button" onClick={() => scrollTo(link.id)} aria-current={activeId === link.id ? "page" : undefined}>
+            {link.label}{activeId === link.id && <motion.span layoutId="nav-active" />}
+          </button>
+        ))}
+      </nav>
+      <span className={styles.navEdition}>ED. 001</span>
     </motion.header>
   );
 }

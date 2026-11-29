@@ -3,8 +3,8 @@ import "./globals.css";
 import "pretendard/dist/web/variable/pretendardvariable.css";
 
 export const metadata: Metadata = {
-  title: "fourandsun — We create lasting connections",
-  description: "즐거운 연결과 오래 남는 감각을 만드는 크리에이티브 크루",
+  title: "fourandsun — Make what moves you",
+  description: "좋아하는 마음을 쓸모 있는 장면으로 만드는 크리에이티브 크루",
   icons: { icon: "/fourandsun-favicon.png" },
 };
 

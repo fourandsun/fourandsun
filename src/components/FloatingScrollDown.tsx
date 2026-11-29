@@ -24,7 +24,7 @@ export default function FloatingScrollDown() {
       <motion.div
         animate={{ y: [0, 7, 0] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-        className="w-12 h-12 rounded-full border border-slate-300/60 bg-white/70 backdrop-blur-sm flex items-center justify-center group-hover:border-amber-400 group-hover:bg-amber-50/80 transition-colors duration-300 shadow-sm"
+        className="flex h-12 w-12 items-center justify-center rounded-full border border-white/35 bg-black/20 text-white shadow-sm backdrop-blur-sm transition-colors duration-300 group-hover:border-amber-300 group-hover:bg-amber-300/15"
       >
         <motion.svg
           initial={{ opacity: 0 }}
@@ -34,7 +34,7 @@ export default function FloatingScrollDown() {
           height="16"
           viewBox="0 0 14 14"
           fill="none"
-          className="text-slate-500 group-hover:text-amber-500 transition-colors duration-300"
+          className="text-white transition-colors duration-300 group-hover:text-amber-300"
         >
           <path
             d="M7 2v10M3 8l4 4 4-4"

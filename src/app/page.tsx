@@ -1,23 +1,36 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
 import FloatingScrollDown from "@/components/FloatingScrollDown";
 import GlobalCursorGlow from "@/components/GlobalCursorGlow";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Made from "@/components/Made";
-import Crew from "@/components/Crew";
 import Contact from "@/components/Contact";
 import ActiveSectionContext from "@/context/ActiveSectionContext";
 import Footer from "@/components/Footer";
 
-const SECTION_IDS = ["hero", "about", "works", "crew", "contact"];
+const SECTION_IDS = ["hero", "about", "works", "contact"];
 
 export default function Home() {
   const [activeId, setActiveId] = useState("hero");
   const pendingScrollTarget = useRef<string | null>(null);
   const pendingScrollUntil = useRef(0);
+
+  useLayoutEffect(() => {
+    const previousScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+
+    const resetScroll = () => window.scrollTo(0, 0);
+    resetScroll();
+    const frame = requestAnimationFrame(resetScroll);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.history.scrollRestoration = previousScrollRestoration;
+    };
+  }, []);
 
   const scrollTo = useCallback((id: string) => {
     const target = document.getElementById(id);
@@ -85,7 +98,6 @@ export default function Home() {
         <Hero />
         <About />
         <Made />
-        <Crew />
         <Contact />
       </main>
       <Footer />
