@@ -55,13 +55,24 @@ export default function Made() {
                   <p className={styles.projectStatement}>{project.statement.split("\n").map((line) => <span key={line}>{line}</span>)}</p>
                   <p className={styles.projectDescription}>{project.description}</p>
                 </div>
-                <div className={styles.storeLinks} aria-label={`${project.korean} 다운로드 링크`}>
-                  <a href={project.appStoreUrl} target="_blank" rel="noreferrer" className={`${styles.storeBadge} ${styles.storeBadgeApple}`}>
-                    <Image src="/badges/app-store-ko.svg" alt="App Store에서 다운로드" width={250} height={83} />
-                  </a>
-                  <a href={project.googlePlayUrl} target="_blank" rel="noreferrer" className={`${styles.storeBadge} ${styles.storeBadgeGoogle}`}>
-                    <Image src="/badges/google-play-ko.png" alt="Google Play에서 다운로드" width={646} height={250} />
-                  </a>
+                <div className={styles.storeLinks} role="group" aria-label={`${project.korean} 이용 링크`}>
+                  {project.websiteUrl && (
+                    <a href={project.websiteUrl} target="_blank" rel="noreferrer" className={`${styles.storeBadge} ${styles.webLink}`}>
+                      웹에서 시작하기 <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {project.appStoreUrl && project.googlePlayUrl ? (
+                    <div className={styles.appBadges}>
+                      <a href={project.appStoreUrl} target="_blank" rel="noreferrer" className={`${styles.storeBadge} ${styles.storeBadgeApple}`}>
+                        <Image src="/badges/app-store-ko.svg" alt="App Store에서 다운로드" width={250} height={83} />
+                      </a>
+                      <a href={project.googlePlayUrl} target="_blank" rel="noreferrer" className={`${styles.storeBadge} ${styles.storeBadgeGoogle}`}>
+                        <Image src="/badges/google-play-ko.png" alt="Google Play에서 다운로드" width={646} height={250} />
+                      </a>
+                    </div>
+                  ) : (
+                    <span className={styles.comingSoon}>앱 출시 예정</span>
+                  )}
                 </div>
               </div>
 
@@ -69,7 +80,7 @@ export default function Made() {
                 type="button"
                 className={`${styles.productStage} ${expandedProject === index ? styles.productStageExpanded : ""} ${peekProject === index ? styles.productStagePeek : ""}`}
                 aria-expanded={expandedProject === index}
-                aria-label={`${project.korean} 앱 화면 펼쳐보기`}
+                aria-label={`${project.korean} 화면 펼쳐보기`}
                 onClick={() => setExpandedProject((current) => current === index ? null : index)}
               >
                 <div aria-hidden="true" className={styles.stageGlow} />
@@ -92,7 +103,7 @@ export default function Made() {
                       <div className={styles.phoneScreen}>
                         <Image
                           src={screen}
-                          alt={`${project.korean} 앱 화면 ${screenIndex + 1}`}
+                          alt={`${project.korean} 화면 ${screenIndex + 1}`}
                           fill
                           sizes="(max-width: 768px) 34vw, 18vw"
                         />
