@@ -87,9 +87,14 @@
 .projectStatement { margin-top: 42px; font-size: clamp(2rem, 4vw, 4.4rem); font-weight: 630; line-height: 1.04; letter-spacing: -0.065em; }
 .projectStatement span { display: block; }
 .projectDescription { max-width: 520px; margin-top: 24px; font-size: 1rem; font-weight: 470; line-height: 1.8; letter-spacing: -0.025em; opacity: 0.72; }
-.storeLinks { display: flex; min-height: 48px; flex-wrap: wrap; align-items: center; gap: 8px; }
+.storeLinks { margin-top: 28px; display: flex; min-height: 48px; flex-wrap: wrap; align-items: center; gap: 8px; }
 .storeBadge { position: relative; display: block; height: 48px; overflow: hidden; transition: filter 240ms ease, transform 350ms cubic-bezier(0.22, 1, 0.36, 1); }
 .storeBadge:hover { filter: drop-shadow(0 8px 11px rgb(0 0 0 / 18%)); transform: translateY(-3px); }
+.appBadges { display: flex; flex-wrap: wrap; gap: inherit; }
+.webLink { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 18px; border: 1.5px solid currentColor; border-radius: 8px; font-size: 0.88rem; font-weight: 700; letter-spacing: -0.03em; }
+.webLink span { font-size: 1.15rem; line-height: 1; }
+.webLink:focus-visible { outline-color: currentColor; }
+.comingSoon { margin-left: 8px; font-size: 0.85rem; font-weight: 650; }
 .storeBadgeApple { width: 156px; }
 .storeBadgeApple img { width: 100%; height: 100%; }
 .storeBadgeGoogle { width: 162px; }

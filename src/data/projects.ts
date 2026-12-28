@@ -9,8 +9,9 @@ export type Project = {
   releaseDate: string;
   icon: string;
   screens: readonly [string, string, string];
-  appStoreUrl: string;
-  googlePlayUrl: string;
+  websiteUrl?: string;
+  appStoreUrl?: string;
+  googlePlayUrl?: string;
   bg: string;
   ink: string;
   glow: string;
@@ -21,6 +22,7 @@ export const projects: Project[] = [
   {
     number: "01",
     name: "Haeil",
+    websiteUrl: "https://haeil.fourandsun.com/",
     korean: "해일",
     category: "PRODUCTIVITY / TODO",
     statement: "몰아치는 할 일을,\n차분한 흐름으로.",
@@ -39,6 +41,7 @@ export const projects: Project[] = [
   {
     number: "02",
     name: "Recitaurant",
+    websiteUrl: "https://recitaurant.com/",
     korean: "레시토랑",
     category: "FOOD / RECIPE",
     statement: "맛있는 아이디어가\n모이는 곳.",
@@ -75,6 +78,7 @@ export const projects: Project[] = [
   {
     number: "04",
     name: "Baton",
+    websiteUrl: "https://baton.day/",
     korean: "바톤",
     category: "JOURNAL / CONNECTION",
     statement: "오늘의 한 줄이\n내일로 이어지도록.",
@@ -88,6 +92,23 @@ export const projects: Project[] = [
     bg: "#d8d1ff",
     ink: "#21194f",
     glow: "#8f78ff",
+    wordScale: "short",
+  },
+  {
+    number: "05",
+    name: "T2G",
+    korean: "Time to Gold",
+    category: "WORK / GAME",
+    statement: "일하는 시간이\n금화로 쌓여요.",
+    description: "오늘 번 돈을 실시간으로 확인하고, 근무와 휴식을 기록하며 픽셀 친구를 키우는 서비스.",
+    creditLine: "TURNING TIME INTO GOLD",
+    releaseDate: "2026-12-28",
+    websiteUrl: "https://t2g.fourandsun.com/",
+    icon: "/apps/t2g-icon.png",
+    screens: ["/apps/t2g-screen.png", "/apps/t2g-screen-2.png", "/apps/t2g-screen-3.png"],
+    bg: "#fff2bb",
+    ink: "#322537",
+    glow: "#ffbf26",
     wordScale: "short",
   },
 ];
